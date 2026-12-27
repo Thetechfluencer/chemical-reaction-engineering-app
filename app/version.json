@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "versionName": "1.0",
-  "updated": "26 December 2026",
-  "notes": "First Android release: all 30 lessons, Sim Lab, calculators, 74 worked examples, 32 derivations, Exam Playbook and Exam Room, fully offline."
+  "version": 2,
+  "versionName": "1.1",
+  "updated": "27 December 2026",
+  "notes": "Auto-update release: 98 solved practice problems, 90 worked examples, 23 diagram questions, 30 lessons, Sim Lab, calculators, derivations, Exam Playbook and Exam Room, fully offline."
 }
