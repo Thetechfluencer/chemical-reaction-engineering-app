@@ -7,17 +7,14 @@
 <body><div data-generated-space-root=""></div>
 <script>
 window.__CPD_FEED__='https://raw.githubusercontent.com/Thetechfluencer/chemical-reaction-engineering-app/main/plant-design/app/version.json';
-window.__CPD_CONTENT_VERSION__=3;
+window.__CPD_CONTENT_VERSION__=4;
 window.__cpdBack=function(){return false};
 window.__cpdUpdateStatus=function(m){var e=document.getElementById('cpd-update-status');if(e){e.textContent=m;e.style.display='block';setTimeout(function(){e.style.display='none'},6000)}};
 document.addEventListener('DOMContentLoaded',function(){
  if(!window.PlantApp) return;
- var b=document.createElement('button');b.textContent='Check for updates';
- b.style.cssText='position:fixed;right:10px;bottom:76px;z-index:9999;background:#071A35;color:#D4AF37;border:1px solid #D4AF37;border-radius:999px;padding:8px 12px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.3)';
- b.onclick=function(){window.__cpdUpdateStatus('Checking for updates...');PlantApp.checkUpdate()};
  var s=document.createElement('div');s.id='cpd-update-status';
  s.style.cssText='display:none;position:fixed;left:10px;right:10px;bottom:120px;z-index:9999;background:#071A35;color:#fff;border:1px solid #D4AF37;border-radius:12px;padding:10px 12px;font-size:13px;text-align:center';
- document.body.appendChild(s);document.body.appendChild(b);
+ document.body.appendChild(s);
  var cov=document.createElement('div');cov.id='cpd-coverage';
  cov.style.cssText='display:none;position:fixed;inset:12px;z-index:10000;background:#071A35;color:#fff;border:2px solid #D4AF37;border-radius:16px;padding:16px;overflow:auto;font-size:14px;line-height:1.55';
  cov.innerHTML='<h2 style="color:#D4AF37;margin:0 0 8px">Source coverage — everything in your PDF + handwritten notes</h2>'
@@ -26,10 +23,6 @@ document.addEventListener('DOMContentLoaded',function(){
  +'<p>Every item above is taught in the lessons with exact notebook notes, worked examples, practice, quizzes, Sim Lab, calculators, formula sheet and mock. This panel is the completeness checklist.</p>'
  +'<button id="cpd-cov-close" style="background:#D4AF37;color:#071A35;border:0;border-radius:999px;padding:10px 16px;font-weight:700">Close</button>';
  document.body.appendChild(cov);
- var cb=document.createElement('button');cb.textContent='Source coverage';
- cb.style.cssText='position:fixed;left:10px;bottom:76px;z-index:9999;background:#071A35;color:#D4AF37;border:1px solid #D4AF37;border-radius:999px;padding:8px 12px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.3)';
- cb.onclick=function(){cov.style.display='block'};
- document.body.appendChild(cb);
  cov.querySelector('#cpd-cov-close').onclick=function(){cov.style.display='none'};
  var bal=document.createElement('div');bal.id='cpd-balance';
  bal.style.cssText='display:none;position:fixed;inset:8px;z-index:10001;background:#FFFDF5;color:#071A35;border:2px solid #D4AF37;border-radius:18px;padding:16px;overflow:auto;font-size:15px;line-height:1.6;font-family:system-ui,sans-serif';
@@ -81,11 +74,75 @@ document.addEventListener('DOMContentLoaded',function(){
  +'<h3>8. Exam traps</h3><ul><li>Forgetting stored/accumulation.</li><li>Using % as fraction wrongly (30% = 0.30).</li><li>Mixing kg/h with mol/h.</li><li>Component balance when reaction changes that component.</li><li>Sign of Q: heat in positive, heat out negative (state convention).</li><li>Not checking IN = OUT at the end.</li></ul>'
  +'<button id="cpd-bal-close" style="background:#D4AF37;color:#071A35;border:0;border-radius:999px;padding:12px 18px;font-weight:800">Close</button>';
  document.body.appendChild(bal);
- var bb=document.createElement('button');bb.textContent='Balance Mastery';
- bb.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:9999;background:#D4AF37;color:#071A35;border:2px solid #071A35;border-radius:999px;padding:9px 14px;font-size:12px;font-weight:800;box-shadow:0 2px 10px rgba(0,0,0,.3)';
- bb.onclick=function(){bal.style.display='block'};
- document.body.appendChild(bb);
  bal.querySelector('#cpd-bal-close').onclick=function(){bal.style.display='none'};
+ /* ===== v4 Organized home hub: navigation only, all content preserved ===== */
+ var LESSONS=[
+  ['Module 0 · What Plant Design Is',1,2,['What Chemical Plant Design Is','The Design Engineer and Design Constraints']],
+  ['Module 1 · The Design Project',3,8,['Stages of a Design Project','Design Objective, Data and Selection','Project Documentation','Codes and Standards','Factors of Safety, Design Factors and Units','Optimisation: To Design Is to Optimise']],
+  ['Module 2 · Siting and Building the Plant',9,12,['Plant Location: The 12 Factors','Plant Layout and Structural Design','Storage and Materials Handling','Waste Disposal and Treatment']],
+  ['Module 3 · Material & Energy Balances',13,17,['Material Balances: Conservation of Mass','Component Balances and Unknown Losses','Balance Levels and the 8-Step Procedure','Energy Balances','Balance Toolkit: Basis, Recycle, Conversion']],
+  ['Module 4 · Natural Gas Plant & Exam Mastery',18,18,['Natural Gas Plant Synthesis & Exam Technique']]
+ ];
+ function navClick(label){var els=document.querySelectorAll('nav button,nav a');for(var i=0;i<els.length;i++){if((els[i].textContent||'').trim().indexOf(label)>-1){els[i].click();return true}}return false}
+ function findAndOpen(text){setTimeout(function(){var all=document.querySelectorAll('button,a,[role=button],h2,h3,div,span,p');var best=null;for(var i=0;i<all.length;i++){var t=(all[i].textContent||'').trim();if(t.indexOf(text)>-1&&t.length<text.length+120){if(!best||t.length<best.textContent.trim().length)best=all[i]}}if(best){best.scrollIntoView({block:'center'});var c=best.closest?best.closest('button,a,[role=button]'):null;if(c&&c!==best)c.click();else if(best.tagName==='BUTTON'||best.tagName==='A')best.click()}},450)}
+ function go(label,text){hub.style.display='none';bal.style.display='none';cov.style.display='none';navClick(label);window.scrollTo(0,0);if(text)findAndOpen(text)}
+ var hub=document.createElement('div');hub.id='cpd-hub';
+ hub.style.cssText='display:none;position:fixed;inset:0;z-index:10002;background:#FFFDF5;color:#071A35;overflow:auto;font-family:system-ui,sans-serif;box-sizing:border-box';
+ var card='display:block;width:100%;box-sizing:border-box;text-align:left;background:#fff;border:1px solid #D4AF37;border-radius:14px;padding:12px 14px;margin:8px 0;font-size:15px;line-height:1.45;color:#071A35;word-wrap:break-word';
+ var h2='color:#071A35;margin:22px 0 4px;font-size:19px';
+ var sub='color:#445;margin:0 0 6px;font-size:13px;line-height:1.45';
+ var courseHtml=LESSONS.map(function(m){var items=m[3].map(function(t,i){return '<button class="cpd-lesson" data-title="'+t.replace(/"/g,'')+'" style="'+card+'"><b>Lesson '+(m[1]+i)+'.</b> '+t+'</button>'}).join('');return '<div class="cpd-module"><h3 style="margin:16px 0 2px;font-size:16px">'+m[0]+' <span style="color:#8a6d1f;font-size:13px">(Lessons '+m[1]+(m[2]>m[1]?'–'+m[2]:'')+')</span></h3>'+items+'</div>'}).join('');
+ hub.innerHTML='<div style="max-width:760px;margin:0 auto;padding:16px 14px 96px;box-sizing:border-box">'
+ +'<div style="background:#071A35;color:#fff;border-radius:18px;padding:18px 16px"><div style="color:#D4AF37;font-weight:800;font-size:13px;letter-spacing:.06em">CHEMICAL PLANT DESIGN</div><h1 style="margin:6px 0 4px;font-size:24px;line-height:1.2">Organized home</h1><p style="margin:0;font-size:14px;line-height:1.5">Everything in one clear order. Nothing removed — lessons, notebook notes, examples, exam questions, Sim Lab, calculators, formulas, mock and coverage are all here.</p></div>'
+ +'<input id="cpd-hub-search" type="search" placeholder="Search lessons and sections… e.g. unknown loss" style="width:100%;box-sizing:border-box;margin:14px 0 2px;padding:13px 14px;border:2px solid #071A35;border-radius:14px;font-size:16px;background:#fff;color:#071A35">'
+ +'<p id="cpd-hub-noresult" style="display:none;color:#8a1f1f;font-size:14px">No lesson matches. Clear the search, or use Search in app below.</p>'
+ +'<h2 style="'+h2+'">0 · Start here</h2><p style="'+sub+'">Best order: Balance Mastery first for calculations, then lessons 1–18 in order, then Practice, then the timed mock.</p>'
+ +'<button id="cpd-go-learn" style="'+card+'"><b>Open Learn home</b> — course map, study next, revision queue, search, notebook notes</button>'
+ +'<button id="cpd-go-search" style="'+card+'"><b>Search in app</b> — lessons, examples and questions (purge, layout, unknown loss…)</button>'
+ +'<h2 style="'+h2+'">1 · Balance Mastery</h2><p style="'+sub+'">Lecturer calculation focus: 8-step method, material / component / energy balances, labelled diagrams, 14 worked examples, 10 past-question-style practice, exam traps.</p>'
+ +'<button id="cpd-go-balance" style="'+card+'background:#D4AF37;font-weight:800">Open Balance Mastery</button>'
+ +'<h2 style="'+h2+'">2 · Course map — 18 lessons</h2><p style="'+sub+'">Five modules, numbered 1–18. Tap a lesson to open it. Each lesson: explanation → exact notebook note → worked example → pitfalls → practice → quiz.</p>'
+ +courseHtml
+ +'<h2 style="'+h2+'">3 · Practice</h2><p style="'+sub+'">Try on paper first, then reveal solutions.</p>'
+ +'<button id="cpd-go-examples" style="'+card+'"><b>Worked examples</b> — textbook-style problems with solutions</button>'
+ +'<button id="cpd-go-questions" style="'+card+'"><b>Exam-style questions</b> — solved, with marks</button>'
+ +'<button id="cpd-go-mock" style="'+card+'"><b>Timed mock</b> — 12 questions, then revise weak lessons</button>'
+ +'<h2 style="'+h2+'">4 · Tools</h2><p style="'+sub+'">Simulate, calculate, look up formulas.</p>'
+ +'<button id="cpd-go-sim" style="'+card+'"><b>Sim Lab</b> — unknown-loss detector, purge &amp; inerts, optimisation U-curve</button>'
+ +'<button id="cpd-go-calc" style="'+card+'"><b>Calculators</b> — six balance/design calculators</button>'
+ +'<button id="cpd-go-formulas" style="'+card+'"><b>Formula sheet</b> — memorise-verbatim lists</button>'
+ +'<h2 style="'+h2+'">5 · Source coverage</h2><p style="'+sub+'">Completeness checklist: all 20 PDF pages (§1.1–1.9.6.5) + all 3 handwritten P.G.E 415 pages mapped to lessons.</p>'
+ +'<button id="cpd-go-coverage" style="'+card+'"><b>Open Source coverage</b></button>'
+ +'<h2 style="'+h2+'">6 · App</h2><p style="'+sub+'">Content version '+window.__CPD_CONTENT_VERSION__+' · Updated 29 December 2026 · Works offline · Progress saves on this phone.</p>'
+ +'<button id="cpd-go-update" style="'+card+'"><b>Check for updates</b> — new content installs itself, no reinstall</button>'
+ +'<button id="cpd-hub-close" style="'+card+'background:#071A35;color:#D4AF37;font-weight:800;text-align:center">Close — back to app</button>'
+ +'</div>';
+ document.body.appendChild(hub);
+ var pill=document.createElement('button');pill.textContent='☰ Organized home';
+ pill.style.cssText='position:fixed;right:10px;bottom:76px;z-index:9999;background:#D4AF37;color:#071A35;border:2px solid #071A35;border-radius:999px;padding:10px 14px;font-size:13px;font-weight:800;box-shadow:0 2px 10px rgba(0,0,0,.3);max-width:calc(100vw - 20px);box-sizing:border-box';
+ pill.onclick=function(){hub.style.display='block';hub.scrollTop=0};
+ document.body.appendChild(pill);
+ function on(id,fn){var e=hub.querySelector('#'+id);if(e)e.onclick=fn}
+ on('cpd-hub-close',function(){hub.style.display='none'});
+ on('cpd-go-learn',function(){go('Learn')});
+ on('cpd-go-search',function(){go('Learn');setTimeout(function(){var inp=document.querySelector('input[placeholder*="Search"]');if(inp){inp.scrollIntoView({block:'center'});inp.focus()}},500)});
+ on('cpd-go-balance',function(){hub.style.display='none';bal.style.display='block';bal.scrollTop=0});
+ on('cpd-go-coverage',function(){hub.style.display='none';cov.style.display='block';cov.scrollTop=0});
+ on('cpd-go-examples',function(){go('Examples')});
+ on('cpd-go-questions',function(){go('Questions')});
+ on('cpd-go-mock',function(){go('Learn','mock')});
+ on('cpd-go-sim',function(){go('Sim Lab')});
+ on('cpd-go-calc',function(){go('Calc')});
+ on('cpd-go-formulas',function(){go('Formulas')});
+ on('cpd-go-update',function(){hub.style.display='none';window.__cpdUpdateStatus('Checking for updates...');if(window.PlantApp)PlantApp.checkUpdate()});
+ var lessonBtns=hub.querySelectorAll('.cpd-lesson');
+ for(var li=0;li<lessonBtns.length;li++){(function(btn){btn.onclick=function(){go('Learn',btn.getAttribute('data-title'))}})(lessonBtns[li])}
+ var searchInp=hub.querySelector('#cpd-hub-search');
+ searchInp.addEventListener('input',function(){var q=searchInp.value.trim().toLowerCase();var any=false;for(var i=0;i<lessonBtns.length;i++){var show=!q||lessonBtns[i].textContent.toLowerCase().indexOf(q)>-1;lessonBtns[i].style.display=show?'block':'none';if(show)any=true}var mods=hub.querySelectorAll('.cpd-module');for(var j=0;j<mods.length;j++){var vis=false;var bs=mods[j].querySelectorAll('.cpd-lesson');for(var k=0;k<bs.length;k++)if(bs[k].style.display!=='none')vis=true;mods[j].style.display=vis?'block':'none'}hub.querySelector('#cpd-hub-noresult').style.display=any?'none':'block'});
+ /* Back/Home inside Balance + Coverage panels */
+ [bal,cov].forEach(function(panel){var bar=document.createElement('button');bar.textContent='← Organized home';bar.style.cssText='display:block;background:#071A35;color:#D4AF37;border:1px solid #D4AF37;border-radius:999px;padding:10px 16px;font-weight:800;margin:0 0 12px;font-size:14px';bar.onclick=function(){panel.style.display='none';hub.style.display='block';hub.scrollTop=0};panel.insertBefore(bar,panel.firstChild)});
+ window.__cpdBack=function(){if(bal.style.display==='block'){bal.style.display='none';hub.style.display='block';return true}if(cov.style.display==='block'){cov.style.display='none';hub.style.display='block';return true}if(hub.style.display==='block'){hub.style.display='none';return true}return false};
+
 
 });
 </script>
