@@ -7,7 +7,7 @@
 <body><div data-generated-space-root=""></div>
 <script>
 window.__CPD_FEED__='https://raw.githubusercontent.com/Thetechfluencer/chemical-reaction-engineering-app/main/plant-design/app/version.json';
-window.__CPD_CONTENT_VERSION__=4;
+window.__CPD_CONTENT_VERSION__=5;
 window.__cpdBack=function(){return false};
 window.__cpdUpdateStatus=function(m){var e=document.getElementById('cpd-update-status');if(e){e.textContent=m;e.style.display='block';setTimeout(function(){e.style.display='none'},6000)}};
 document.addEventListener('DOMContentLoaded',function(){
@@ -141,6 +141,69 @@ document.addEventListener('DOMContentLoaded',function(){
  searchInp.addEventListener('input',function(){var q=searchInp.value.trim().toLowerCase();var any=false;for(var i=0;i<lessonBtns.length;i++){var show=!q||lessonBtns[i].textContent.toLowerCase().indexOf(q)>-1;lessonBtns[i].style.display=show?'block':'none';if(show)any=true}var mods=hub.querySelectorAll('.cpd-module');for(var j=0;j<mods.length;j++){var vis=false;var bs=mods[j].querySelectorAll('.cpd-lesson');for(var k=0;k<bs.length;k++)if(bs[k].style.display!=='none')vis=true;mods[j].style.display=vis?'block':'none'}hub.querySelector('#cpd-hub-noresult').style.display=any?'none':'block'});
  /* Back/Home inside Balance + Coverage panels */
  [bal,cov].forEach(function(panel){var bar=document.createElement('button');bar.textContent='← Organized home';bar.style.cssText='display:block;background:#071A35;color:#D4AF37;border:1px solid #D4AF37;border-radius:999px;padding:10px 16px;font-weight:800;margin:0 0 12px;font-size:14px';bar.onclick=function(){panel.style.display='none';hub.style.display='block';hub.scrollTop=0};panel.insertBefore(bar,panel.firstChild)});
+
+ /* ===== v5 Enhanced organisation: study path, notes index, grouped practice/tools ===== */
+ (function(){
+  var style=document.createElement('style');
+  style.textContent='#cpd-hub *{box-sizing:border-box}#cpd-hub button{cursor:pointer}.cpd-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.cpd-chip{border:2px solid #071A35;background:#fff;color:#071A35;border-radius:999px;padding:8px 12px;font-size:13px;font-weight:800}.cpd-step{display:flex;gap:10px;background:#fff;border:1px solid #D4AF37;border-radius:14px;padding:11px 12px;margin:8px 0;font-size:14px;line-height:1.45}.cpd-num{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:#071A35;color:#D4AF37;font-weight:900;display:flex;align-items:center;justify-content:center}.cpd-tag{display:inline-block;background:#FFF3C4;border:1px solid #D4AF37;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800;margin:6px 4px 0 0}.cpd-group{background:#fff;border-left:5px solid #D4AF37;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14px;line-height:1.5}';
+  document.head.appendChild(style);
+  var inner=hub.firstElementChild;
+  var heads=inner.querySelectorAll('h2');
+  var ids=['cpd-sec-start','cpd-sec-balance','cpd-sec-course','cpd-sec-practice','cpd-sec-tools','cpd-sec-coverage','cpd-sec-app'];
+  heads.forEach(function(h,i){if(ids[i])h.id=ids[i]});
+  function jump(id){var e=document.getElementById(id);if(e)e.scrollIntoView({block:'start'})}
+  var chips=document.createElement('div');chips.className='cpd-chips';chips.setAttribute('aria-label','Organized home contents');
+  [['Contents: 0 Start','cpd-sec-start'],['1 Balance','cpd-sec-balance'],['2 Lessons','cpd-sec-course'],['3 Practice','cpd-sec-practice'],['4 Tools','cpd-sec-tools'],['5 Coverage','cpd-sec-coverage'],['6 App','cpd-sec-app']].forEach(function(c){var b=document.createElement('button');b.className='cpd-chip';b.textContent=c[0];b.onclick=function(){jump(c[1])};chips.appendChild(b)});
+  var search=hub.querySelector('#cpd-hub-search');search.parentNode.insertBefore(chips,search.nextSibling);
+  function insertAfter(el,node){el.parentNode.insertBefore(node,el.nextSibling)}
+  function htmlEl(html){var d=document.createElement('div');d.innerHTML=html;return d}
+  // 0 Start here: beginner study path
+  var startBtn=hub.querySelector('#cpd-go-search');
+  var path=htmlEl('<h3 style="margin:16px 0 4px;font-size:16px">Beginner study path — do in this order</h3>'
+   +[['1','<b>Balance Mastery first</b> — learn the 8-step method before calculation lessons.'],
+     ['2','<b>Lessons 1–12</b> — design theory from the PDF, in order. Copy each notebook note.'],
+     ['3','<b>Lessons 13–17</b> — material, component and energy balances from your handwritten notes.'],
+     ['4','<b>Lesson 18</b> — natural gas plant synthesis + exam technique.'],
+     ['5','<b>Worked examples by group</b> — try on paper, then reveal solution.'],
+     ['6','<b>Exam-style questions by topic</b> — cover solution, write, compare marks.'],
+     ['7','<b>Timed mock last</b> — then revise every missed lesson in the revision queue.']]
+     .map(function(x){return '<div class="cpd-step"><div class="cpd-num">'+x[0]+'</div><div>'+x[1]+'</div></div>'}).join('')
+   +'<p style="font-size:13px;color:#445;line-height:1.5"><b>Labels used everywhere:</b> <span class="cpd-tag">NOTEBOOK NOTE = copy exact</span><span class="cpd-tag">EXAMPLE = solved step by step</span><span class="cpd-tag">PRACTICE = try first</span><span class="cpd-tag">QUIZ = check yourself</span></p>');
+  insertAfter(startBtn,path);
+  // Lesson buttons: add contents label
+  lessonBtns.forEach(function(b){var t=document.createElement('div');t.innerHTML='<span class="cpd-tag">Explanation</span><span class="cpd-tag">Notebook note</span><span class="cpd-tag">Example</span><span class="cpd-tag">Practice</span><span class="cpd-tag">Quiz</span>';b.appendChild(t)});
+  // Notebook notes index after course map (before Practice heading)
+  var practiceHead=document.getElementById('cpd-sec-practice');
+  var notes=htmlEl('<h2 style="color:#071A35;margin:22px 0 4px;font-size:19px">2B · Notebook notes index — all 18 exact notes</h2><p style="color:#445;margin:0 0 6px;font-size:13px;line-height:1.45">Tap a note to open its lesson at the exact “Write this in your notebook” panel. Inside the lesson use <b>Copy this note</b>, or download all 18 notes from Learn home.</p>');
+  var n=0;
+  LESSONS.forEach(function(m){var gh=document.createElement('h3');gh.style.cssText='margin:14px 0 2px;font-size:15px';gh.textContent=m[0]+' — notes';notes.appendChild(gh);
+   m[3].forEach(function(t){n++;var b=document.createElement('button');b.className='cpd-note-btn';b.style.cssText=card;b.innerHTML='<b>Note '+n+'.</b> '+t+'<br><span class="cpd-tag">NOTEBOOK NOTE — copy exact</span>';
+    (function(title){b.onclick=function(){go('Learn',title);setTimeout(function(){var els=document.querySelectorAll('h2,h3,section,div');for(var i=0;i<els.length;i++){if((els[i].textContent||'').indexOf('Write this in your notebook')>-1&&els[i].textContent.length<400){els[i].scrollIntoView({block:'start'});break}}},900)}})(t);
+    notes.appendChild(b)})});
+  practiceHead.parentNode.insertBefore(notes,practiceHead);
+  // Practice grouping guide
+  var mockBtn=hub.querySelector('#cpd-go-mock');
+  var pg=htmlEl('<h3 style="margin:16px 0 4px;font-size:16px">Practice, grouped by topic</h3>'
+   +'<div class="cpd-group"><b>Worked examples (22)</b> — inside Examples, filter by group: Design foundations (theory) · Project, codes &amp; optimisation · Location, layout, storage, waste · Material balances · Energy &amp; combined balances.</div>'
+   +'<div class="cpd-group"><b>Exam-style questions (18, with marks)</b> — inside Questions, filter by category: Material balances · Component &amp; unknown loss · Energy balances · Design decisions · Siting, storage &amp; handling.</div>'
+   +'<div class="cpd-group"><b>Balance Mastery practice</b> — 14 worked examples + 10 past-question-style questions, numbered, tap to reveal. Do these before the timed mock.</div>'
+   +'<div class="cpd-group"><b>Timed mock</b> — 12 questions. Use only after examples; revise weak lessons after.</div>');
+  insertAfter(mockBtn,pg);
+  // Tools when-to-use guide
+  var formBtn=hub.querySelector('#cpd-go-formulas');
+  var tg=htmlEl('<h3 style="margin:16px 0 4px;font-size:16px">Tools — when to use each</h3>'
+   +'<div class="cpd-group"><b>Sim Lab 1 · Unknown loss</b> — see loss appear when IN ≠ OUT.<br><b>Sim Lab 2 · Purge &amp; inerts</b> — why purge controls inerts.<br><b>Sim Lab 3 · Optimisation</b> — U-curve minimum cost.</div>'
+   +'<div class="cpd-group"><b>Calculators:</b> 1 Unknown loss — missing stream · 2 Separator — split/compositions · 3 Heater duty — Q=mCpΔT · 4 Design factor — safety margin · 5 Optimisation — best size/cost · 6 Storage — tank capacity. Show symbolic equation first in exam.</div>'
+   +'<div class="cpd-group"><b>Formula sheet</b> — grouped formulas with validity condition + memorise-verbatim lists. The condition is where marks hide.</div>');
+  insertAfter(formBtn,tg);
+  // Search also filters notes index
+  searchInp.addEventListener('input',function(){var q=searchInp.value.trim().toLowerCase();hub.querySelectorAll('.cpd-note-btn').forEach(function(b){b.style.display=(!q||b.textContent.toLowerCase().indexOf(q)>-1)?'block':'none'})});
+  // Balance Mastery contents chips
+  var bh=bal.querySelectorAll('h3');bh.forEach(function(h,i){h.id='cpd-bal-'+i});
+  var bchips=document.createElement('div');bchips.className='cpd-chips';
+  ['8-step method','Material','Component','Energy','Reaction words','14 examples','10 practice','Exam traps'].forEach(function(t,i){var b=document.createElement('button');b.className='cpd-chip';b.textContent=(i+1)+' '+t;b.onclick=function(){var e=document.getElementById('cpd-bal-'+i);if(e)e.scrollIntoView({block:'start'})};bchips.appendChild(b)});
+  var firstH=bal.querySelector('h3');if(firstH)firstH.parentNode.insertBefore(bchips,firstH);
+ })();
  window.__cpdBack=function(){if(bal.style.display==='block'){bal.style.display='none';hub.style.display='block';return true}if(cov.style.display==='block'){cov.style.display='none';hub.style.display='block';return true}if(hub.style.display==='block'){hub.style.display='none';return true}return false};
 
 
