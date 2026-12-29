@@ -5,8 +5,8 @@ Engineering Android app (same pattern as the Damina Bible study app).
 
 - `app/version.json` — newest published content version.
 - `app/content.html` — the whole course in one self-contained file: all 30
-  lessons, Sim Lab, calculators, 90 worked examples, 98 solved practice problems and 23 diagram questions, 32 derivations, the
-  Exam Playbook and the Exam Room. It works fully offline.
+  lessons, Sim Lab, calculators, 90 worked examples, 134 solved questions, 32 derivations, the
+  Exam Playbook, Exam Room, exam-readiness dashboard, global search and revision queue. It works fully offline.
 
 The installed app checks `app/version.json` whenever it opens with internet
 and downloads `app/content.html` by itself when a newer version is published.
