@@ -7,7 +7,7 @@
 <body><div data-generated-space-root=""></div>
 <script>
 window.__CPD_FEED__='https://raw.githubusercontent.com/Thetechfluencer/chemical-reaction-engineering-app/main/plant-design/app/version.json';
-window.__CPD_CONTENT_VERSION__=2;
+window.__CPD_CONTENT_VERSION__=3;
 window.__cpdBack=function(){return false};
 window.__cpdUpdateStatus=function(m){var e=document.getElementById('cpd-update-status');if(e){e.textContent=m;e.style.display='block';setTimeout(function(){e.style.display='none'},6000)}};
 document.addEventListener('DOMContentLoaded',function(){
@@ -31,6 +31,62 @@ document.addEventListener('DOMContentLoaded',function(){
  cb.onclick=function(){cov.style.display='block'};
  document.body.appendChild(cb);
  cov.querySelector('#cpd-cov-close').onclick=function(){cov.style.display='none'};
+ var bal=document.createElement('div');bal.id='cpd-balance';
+ bal.style.cssText='display:none;position:fixed;inset:8px;z-index:10001;background:#FFFDF5;color:#071A35;border:2px solid #D4AF37;border-radius:18px;padding:16px;overflow:auto;font-size:15px;line-height:1.6;font-family:system-ui,sans-serif';
+ var svg=function(inner){return '<svg viewBox="0 0 360 120" style="width:100%;background:#071A35;border-radius:14px;margin:8px 0">'+inner+'</svg>'};
+ var box=function(x,y,w,t,c){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="44" rx="10" fill="'+(c||'#12355B')+'" stroke="#D4AF37" stroke-width="2"/><text x="'+(x+w/2)+'" y="'+(y+27)+'" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">'+t+'</text>'};
+ var arr=function(x1,y1,x2,y2,t){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#D4AF37" stroke-width="3" marker-end="url(#ah)"/><text x="'+((x1+x2)/2)+'" y="'+(y1-6)+'" fill="#D4AF37" font-size="11" font-weight="700" text-anchor="middle">'+t+'</text>'};
+ var defs='<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#D4AF37"/></marker></defs>';
+ bal.innerHTML='<h2 style="margin:0;color:#071A35">Balance Mastery — Material, Component &amp; Energy</h2>'
+ +'<p><b>Lecturer focus:</b> calculation problems. Learn this slowly. Every balance is only bookkeeping: <b>IN = OUT + STORED + LOST</b>. If steady state, stored = 0.</p>'
+ +'<h3>1. The 8-step method for every question</h3><ol><li>Draw a box (boundary).</li><li>Label every stream IN and OUT.</li><li>Write known flow + composition on each arrow.</li><li>Mark unknowns with letters.</li><li>Choose basis if no flow is given (e.g. 100 kg/h feed).</li><li>Write total balance first.</li><li>Write component balances (one per component, minus total = independent).</li><li>Solve, check units, check IN = OUT.</li></ol>'
+ +svg(defs+arr(10,35,110,35,'IN 100 kg/h')+box(115,18,110,'PROCESS')+arr(230,35,340,35,'OUT ?')+arr(170,95,170,68,'STORED / LOSS'))
+ +'<h3>2. Material balance — total mass</h3><p>Mass is conserved. <b>Σm<sub>R</sub> = Σm<sub>P</sub> + Σm<sub>W</sub> + Σm<sub>S</sub></b> (raw = products + waste + stored). Add losses: raw = products + waste + stored + losses.</p>'
+ +svg(defs+arr(5,30,105,45,'A 100')+arr(5,85,105,65,'B 50')+box(110,33,100,'MIXER')+arr(215,55,350,55,'C = 150 kg/h'))
+ +'<h3>3. Component balance — one substance</h3><p>No chemical change: <b>component IN = component OUT + stored</b>. Component flow = total flow × mass fraction. Example: 200 kg/h at 30% A contains 200×0.30 = <b>60 kg/h A</b>.</p>'
+ +svg(defs+arr(5,55,105,55,'Feed 200, 30% A')+box(110,33,110,'SEPARATOR')+arr(225,30,350,30,'A-rich')+arr(225,85,350,85,'A-lean'))
+ +'<h3>4. Energy balance</h3><p><b>Energy IN = Energy OUT + stored + losses.</b> Heating/cooling: <b>Q = m·C<sub>p</sub>·ΔT</b>. Phase change: <b>Q = m·λ</b>. Reaction: endothermic absorbs heat, exothermic releases heat. Always state sign convention.</p>'
+ +svg(defs+arr(5,55,105,55,'Cold feed')+box(110,33,110,'HEATER  Q in')+arr(225,55,350,55,'Hot product'))
+ +'<h3>5. Reaction words</h3><p><b>Conversion</b> = reacted ÷ fed. <b>Yield</b> = desired product ÷ theoretical maximum. <b>Selectivity</b> = desired ÷ undesired (or desired ÷ total reacted). <b>Efficiency</b> = useful output ÷ input ×100%.</p>'
+ +'<h3>6. Worked examples — tap to reveal</h3>'
+ +[
+  ['Mixer','100 kg/h + 50 kg/h enter. Outlet?','100+50 = <b>150 kg/h</b>.'],
+  ['Splitter','300 kg/h splits 60:40. Each stream?','0.60×300=<b>180</b>; 0.40×300=<b>120 kg/h</b>.'],
+  ['Unknown loss (sugar plant)','Feed 1000, product 820, waste 90, stored 20 kg/h. Loss?','1000−820−90−20 = <b>70 kg/h unknown loss</b> — identify it.'],
+  ['Component','250 kg/h, 12% salt. Salt flow?','250×0.12 = <b>30 kg/h salt</b>; water 220 kg/h.'],
+  ['Dryer','100 kg wet solid, 40% moisture → dried to 10% moisture. Product?','Dry solid = 60 kg (unchanged). Product = 60/0.90 = <b>66.7 kg</b>; water removed 33.3 kg.'],
+  ['Evaporator','1000 kg/h juice, 10% solids → 40% solids. Product + evaporated water?','Solids 100 kg/h. Product=100/0.40=<b>250 kg/h</b>; evaporated=<b>750 kg/h</b>.'],
+  ['Distillation component','Feed 500 kg/h, 40% A. Distillate 200 kg/h, 90% A. Bottoms A%?','A in=200; A distillate=180; bottoms 300 kg/h with 20 kg/h A = <b>6.7% A</b>.'],
+  ['Heater energy','Water 2 kg/s, Cp 4.18 kJ/kgK, 20→80°C. Q?','Q=2×4.18×60=<b>501.6 kW</b>.'],
+  ['Steam heating','Heat duty 2257 kJ, steam λ=2257 kJ/kg. Steam needed?','2257/2257=<b>1 kg steam</b>.'],
+  ['Efficiency','Input 1000 kW, useful 720 kW, loss? efficiency?','Loss=<b>280 kW</b>; efficiency=720/1000=<b>72%</b>.'],
+  ['Conversion','Feed A 100 mol/h, outlet A 25 mol/h. Conversion?','(100−25)/100=<b>75%</b>.'],
+  ['Purge / inerts','Inerts enter 5 kg/h, purge is 10% inerts. Purge flow at steady state?','Inerts out=in: purge=5/0.10=<b>50 kg/h</b>.'],
+  ['Overall vs section','Plant A→1→2→3→B. Overall balance uses which streams?','Only streams crossing plant boundary: <b>A and B</b>; internal 1,2,3 cancel.'],
+  ['Energy with loss','Fuel energy 500 kW, product heat 380 kW, stored 20 kW. Loss?','500−380−20=<b>100 kW loss</b>.']
+ ].map(function(e,i){return '<details style="background:#fff;border:1px solid #D4AF37;border-radius:12px;padding:10px;margin:8px 0"><summary><b>Example '+(i+1)+': '+e[0]+'</b> — '+e[1]+'</summary><p>'+e[2]+'</p></details>'}).join('')
+ +'<h3>7. Past-question style practice</h3><p><i>Honest label: these are exam-style questions written in the style of other schools / textbooks for practice — not claimed as exact past papers.</i></p>'
+ +[
+  ['A plant receives 800 kg/h raw material, makes 610 kg/h product, 120 kg/h waste, stores 30 kg/h. Find loss and % loss.','Loss=800−610−120−30=<b>40 kg/h</b>; 40/800=<b>5%</b>.'],
+  ['Feed 400 kg/h contains 25% A and 75% B. Separator recovers 90% of A in top stream of 120 kg/h. Find top A% and bottoms composition.','A in=100; recovered 90; top=90/120=<b>75% A</b>. Bottoms 280 kg/h: A10 (3.6%), B270 (96.4%).'],
+  ['Wet cake 500 kg, 60% moisture, dried to 5% moisture. Product mass?','Dry=200; product=200/0.95=<b>210.5 kg</b>; water removed 289.5 kg.'],
+  ['Heat 5 kg/s oil, Cp2.1, from 30 to 110°C. Duty?','5×2.1×80=<b>840 kW</b>.'],
+  ['Reactor feed 200 mol/h A, conversion 60%, selectivity to desired 80%. Desired formed (1:1)?','Reacted=120; desired=0.8×120=<b>96 mol/h</b>.'],
+  ['Energy in 1200 kW, useful 900, stored 0. Loss + efficiency?','Loss=<b>300 kW</b>; efficiency=<b>75%</b>.'],
+  ['Evaporator: 2000 kg/h, 5% solids to 25%. Product?','Solids100; product=100/0.25=<b>400 kg/h</b>; evap 1600.'],
+  ['Mixer: 100 kg/h 10% A + 300 kg/h 30% A. Outlet A%?','A=10+90=100; total400; <b>25% A</b>.'],
+  ['Steam λ2100 kJ/kg supplies 4200 kW. Steam kg/s?','4200/2100=<b>2 kg/s</b>.'],
+  ['Overall balance: feed 1000, product 700, waste 250, no storage. Loss? What must engineer do?','Loss=<b>50 kg/h</b>; identify source — leak, accumulation, reaction, or measurement error.']
+ ].map(function(e,i){return '<details style="background:#071A35;color:#fff;border-radius:12px;padding:10px;margin:8px 0"><summary><b>Q'+(i+1)+'.</b> '+e[0]+'</summary><p style="color:#FFE9A8">'+e[1]+'</p></details>'}).join('')
+ +'<h3>8. Exam traps</h3><ul><li>Forgetting stored/accumulation.</li><li>Using % as fraction wrongly (30% = 0.30).</li><li>Mixing kg/h with mol/h.</li><li>Component balance when reaction changes that component.</li><li>Sign of Q: heat in positive, heat out negative (state convention).</li><li>Not checking IN = OUT at the end.</li></ul>'
+ +'<button id="cpd-bal-close" style="background:#D4AF37;color:#071A35;border:0;border-radius:999px;padding:12px 18px;font-weight:800">Close</button>';
+ document.body.appendChild(bal);
+ var bb=document.createElement('button');bb.textContent='Balance Mastery';
+ bb.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:9999;background:#D4AF37;color:#071A35;border:2px solid #071A35;border-radius:999px;padding:9px 14px;font-size:12px;font-weight:800;box-shadow:0 2px 10px rgba(0,0,0,.3)';
+ bb.onclick=function(){bal.style.display='block'};
+ document.body.appendChild(bb);
+ bal.querySelector('#cpd-bal-close').onclick=function(){bal.style.display='none'};
+
 });
 </script>
 

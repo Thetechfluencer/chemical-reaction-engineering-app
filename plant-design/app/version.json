@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "versionName": "1.1",
+  "version": 3,
+  "versionName": "1.2",
   "updated": "29 December 2026",
-  "notes": "v2 completeness update: verified against all 20 PDF pages (\u00a71.1-1.9.6.5) and all 3 handwritten P.G.E 415 pages; added Source coverage checklist panel with page-by-page map and gap fills (2 units, section diagram A=C, labour/fire/seasonal details). 18 lessons, notebook notes, examples, exam questions, Sim Lab, calculators, formulas, mock, offline."
+  "notes": "v3 Balance Mastery: simple step-by-step material/component/energy balances, labelled diagrams, 14 worked examples, 10 past-question-style practice (honestly labelled), exam traps. v2 completeness:  verified against all 20 PDF pages (\u00a71.1-1.9.6.5) and all 3 handwritten P.G.E 415 pages; added Source coverage checklist panel with page-by-page map and gap fills (2 units, section diagram A=C, labour/fire/seasonal details). 18 lessons, notebook notes, examples, exam questions, Sim Lab, calculators, formulas, mock, offline."
 }
